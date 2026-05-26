@@ -1,0 +1,16 @@
+/* Contenido principal junto al sidebar — sin margen en móvil */
+.app-main-content {
+  flex: 1;
+  margin-left: 250px;
+  min-width: 0;
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 767px) {
+  .app-main-content {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 4.5rem;
+    box-sizing: border-box;
+  }
+}

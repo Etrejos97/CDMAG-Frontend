@@ -1,0 +1,530 @@
+/**
+ * Estilos para la página de ventas
+ * Mantiene consistencia visual con Productos y Usuarios
+ * @version 1.3.0
+ */
+
+/* Variables de color */
+:root {
+  --text-dark: #0b1220;
+  --muted-dark: #475569;
+  --accent-1: #667eea;
+  --accent-2: #764ba2;
+  --card-bg: rgba(255, 255, 255, 0.22);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --success: #4ade80;
+  --success-dark: #22c55e;
+  --btn-add-gradient: linear-gradient(90deg, #34d399 0%, #10b981 100%);
+  --table-head-bg: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+}
+
+/* Contenedor principal */
+.ventas-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* Tarjeta principal */
+.glass-card-ventas {
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  padding: 2.5rem;
+  box-shadow:
+    0 10px 30px rgba(2,6,23,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  color: var(--text-dark);
+}
+
+/* Header */
+.ventas-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.ventas-header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: var(--text-dark);
+  font-weight: 800;
+  text-shadow: 0 2px 18px rgba(255,255,255,0.08);
+}
+
+.ventas-header .subtitle {
+  margin-top: 0.45rem;
+  color: var(--muted-dark);
+  font-weight: 500;
+}
+
+/* Layout de ventas: 2 columnas desktop, 1 columna móvil (C4) */
+.ventas-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Secciones principales */
+.seccion-cliente,
+.seccion-productos,
+.carrito-container {
+  background: rgba(255,255,255,0.95);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(2,6,23,0.08);
+  margin-bottom: 1.5rem;
+}
+
+/* Títulos de sección */
+.seccion-cliente h3,
+.seccion-productos h3,
+.carrito-container h3 {
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Inputs de búsqueda */
+.buscar-cliente input,
+.search-producto {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(31,41,55,0.1);
+  background: white;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.buscar-cliente input::placeholder,
+.search-producto::placeholder {
+  color: #9aa7ff;
+  font-weight: 500;
+}
+
+.buscar-cliente input:focus,
+.search-producto:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.12);
+}
+
+/* Cliente seleccionado */
+.cliente-seleccionado {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  border: 2px solid rgba(102, 126, 234, 0.25);
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  animation: slideInDown 0.3s ease;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cliente-seleccionado div {
+  flex: 1;
+}
+
+.nombre-cliente {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.cedula-cliente {
+  margin: 0.3rem 0 0 0;
+  font-size: 0.9rem;
+  color: var(--accent-1);
+  font-weight: 600;
+}
+
+/* Botón cambiar cliente */
+.btn-cambiar-cliente {
+  background: var(--table-head-bg);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.btn-cambiar-cliente:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.btn-cambiar-cliente:active {
+  transform: translateY(-1px);
+}
+
+/* Lista de clientes */
+.lista-clientes {
+  background: white;
+  border-radius: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid rgba(31,41,55,0.1);
+  margin-top: 0.5rem;
+}
+
+.lista-clientes li {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(31,41,55,0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lista-clientes li:last-child {
+  border-bottom: none;
+}
+
+.lista-clientes li:hover {
+  background: rgba(102,126,234,0.08);
+  transform: translateX(4px);
+}
+
+.lista-clientes li .nombre {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.lista-clientes li .cedula {
+  font-size: 0.85rem;
+  color: var(--muted-dark);
+}
+
+/* Grid de productos */
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card-producto {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid rgba(31,41,55,0.1);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.card-producto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(2,6,23,0.08);
+  border-color: var(--accent-1);
+}
+
+.card-producto h4 {
+  color: var(--text-dark);
+  font-size: 1rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.card-producto .ref {
+  color: var(--muted-dark);
+  font-size: 0.8rem;
+  margin: 0.3rem 0;
+}
+
+.card-producto .precio {
+  color: var(--success);
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+.card-producto .stock {
+  color: var(--muted-dark);
+  font-size: 0.85rem;
+  margin: 0.3rem 0 0.8rem 0;
+}
+
+/* Botón Agregar */
+.btn-agregar {
+  display: inline-block;
+  background: var(--btn-add-gradient);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 18px rgba(16,185,129,0.18);
+  width: 100%;
+}
+
+.btn-agregar:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(16,185,129,0.25);
+}
+
+.btn-agregar:active {
+  transform: translateY(-1px);
+}
+
+/* Carrito */
+.carrito-container {
+  position: sticky;
+  top: 2rem;
+}
+
+.carrito-vacio {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted-dark);
+  font-style: italic;
+}
+
+.lista-carrito {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.item-carrito {
+  background: rgba(255,255,255,0.95);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid rgba(31,41,55,0.1);
+  transition: all 0.2s ease;
+}
+
+.item-carrito:hover {
+  box-shadow: 0 4px 12px rgba(102,126,234,0.1);
+}
+
+.item-info {
+  margin-bottom: 0.8rem;
+}
+
+.item-nombre {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.item-precio {
+  margin: 0.3rem 0 0 0;
+  color: var(--success);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Controles de cantidad */
+.item-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.item-controles button {
+  background: var(--table-head-bg);
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-controles button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102,126,234,0.2);
+}
+
+.item-controles span {
+  color: var(--text-dark);
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+}
+
+.btn-eliminar {
+  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%) !important;
+  box-shadow: 0 4px 12px rgba(239,68,68,0.2) !important;
+}
+
+.btn-eliminar:hover {
+  box-shadow: 0 6px 16px rgba(239,68,68,0.3) !important;
+}
+
+.item-subtotal {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+/* Resumen de venta */
+.resumen-venta {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  padding: 1.2rem;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+  border: 1px solid rgba(102,126,234,0.1);
+}
+
+.linea-resumen {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.linea-resumen span:last-child {
+  font-weight: 600;
+}
+
+.linea-resumen.total {
+  border-top: 2px solid rgba(31,41,55,0.1);
+  margin-top: 0.8rem;
+  padding-top: 1rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-1);
+}
+
+/* Botón procesar venta */
+.btn-procesar-venta {
+  width: 100%;
+  background: var(--success);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 1rem;
+  box-shadow: 0 6px 20px rgba(74,222,128,0.2);
+  letter-spacing: 0.5px;
+}
+
+.btn-procesar-venta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(74,222,128,0.3);
+}
+
+.btn-procesar-venta:active {
+  transform: translateY(-1px);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102,126,234,0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(102,126,234,0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ventas-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .carrito-container {
+    position: static;
+  }
+
+  .ventas-container {
+    padding: 1rem;
+  }
+
+  .glass-card-ventas {
+    padding: 1.5rem;
+  }
+
+  .ventas-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .grid-productos {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .cliente-seleccionado {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .btn-cambiar-cliente {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .ventas-container {
+    padding: 0.8rem;
+  }
+
+  .glass-card-ventas {
+    padding: 1rem;
+  }
+
+  .ventas-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .grid-productos {
+    grid-template-columns: 1fr;
+  }
+
+  .item-controles {
+    width: 100%;
+  }
+}

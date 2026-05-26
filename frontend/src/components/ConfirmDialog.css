@@ -1,0 +1,62 @@
+.cdmag-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(2, 6, 23, 0.72);
+}
+
+.cdmag-dialog {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(135deg, #1a1f2e, #141822);
+  color: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+}
+
+.cdmag-dialog h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.cdmag-dialog p {
+  margin: 0 0 1.25rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.5;
+}
+
+.cdmag-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.cdmag-dialog-btn-cancel,
+.cdmag-dialog-btn-confirm {
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.cdmag-dialog-btn-cancel {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cdmag-dialog-btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+}
+
+.cdmag-dialog-btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
